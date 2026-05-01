@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Hasta Ekle - KUGSAP</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        .form-kutu { border: 2px solid #2196F3; padding: 20px; width: 300px; border-radius: 10px; }
+        input { width: 100%; margin-bottom: 15px; padding: 8px; box-sizing: border-box; }
+        button { background-color: #2196F3; color: white; padding: 10px; border: none; width: 100%; cursor: pointer;}
+        a { display: block; margin-top: 15px; text-align: center; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="form-kutu">
+        <h2>Güvenli Kayıt Formu</h2>
+        <form action="/add" method="POST">
+            <label>TC Kimlik No:</label>
+            <input type="text" name="tc_no" required>
+            
+            <label>Ad Soyad:</label>
+            <input type="text" name="isim" required>
+            
+            <label for="hastalik">Hastalık Teşhisi:</label>
+<select name="hastalik" required style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px;">
+    <option value="" disabled selected>Bir hastalık seçin...</option>
+    {% for h in hastaliklar %}
+        <option value="{{ h }}">{{ h }}</option>
+    {% endfor %}
+</select>
+            
+            <button type="submit">🔒 Şifrele ve Kaydet</button>
+        </form>
+        <a href="/">Ana Sayfaya Dön</a>
+    </div>
+</body>
+</html>

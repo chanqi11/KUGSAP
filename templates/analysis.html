@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hastalık Analizi - KUGSAP</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 20px; background-color: #f4f7f6; text-align: center; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .chart-box { height: 400px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; }
+        th { background-color: #34495e; color: white; }
+        .buton { background: #34495e; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Büyük Veri Analiz Sonuçları</h1>
+        <a href="/" class="buton">⬅ Geri Dön</a>
+
+        <div class="chart-box">
+            <canvas id="myChart"></canvas>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Hastalık</th>
+                    <th>Hasta Sayısı</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in istatistikler %}
+                <tr class="veri-satiri" data-h="{{ item.hastalik }}" data-s="{{ item.sayi }}">
+                    <td><strong>{{ item.hastalik }}</strong></td>
+                    <td>{{ item.sayi }} kişi</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const labels = [];
+        const data = [];
+
+        // Tablodaki verileri JavaScript'e çekiyoruz
+        document.querySelectorAll('.veri-satiri').forEach(row => {
+            labels.push(row.getAttribute('data-h'));
+            data.push(Number(row.getAttribute('data-s')));
+        });
+
+        if (data.length > 0) {
+            new Chart(document.getElementById('myChart'), {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+    </script>
+</body>
+</html>

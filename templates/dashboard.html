@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>KUGS-AP Kontrol Paneli</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; }
+        .header { border-bottom: 2px solid #eee; margin-bottom: 20px; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .welcome-msg { font-size: 18px; color: #34495e; }
+        .stats-card { background: #e8f4fd; border: 1px solid #3498db; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .stats-number { font-size: 32px; font-weight: bold; color: #2980b9; }
+        .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .buton { padding: 15px; text-decoration: none; color: white; border-radius: 8px; font-weight: bold; transition: opacity 0.3s; }
+        .buton:hover { opacity: 0.8; }
+        .btn-add { background-color: #2ecc71; }
+        .btn-list { background-color: #3498db; }
+        .btn-analysis { background-color: #9c27b0; }
+        .btn-logout { background-color: #e74c3c; padding: 8px 15px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="welcome-msg">
+     Hoş geldiniz, <strong>{{ user }}</strong><br>
+    Rol: <strong>{{ role }}</strong>
+          </div>
+            <a href="/logout" class="buton btn-logout">Güvenli Çıkış</a>
+        </div>
+
+        <h1> Sağlık Analitiği Yönetim Paneli</h1>
+        <p>Büyük Veri ve Bilgi Güvenliği Altyapısı </p>
+
+        <div class="stats-card">
+            <div class="stats-number">{{ toplam }}</div>
+            <div style="color: #555;">Sistemdeki Şifreli Hasta Sayısı</div>
+        </div>
+
+        <div class="menu">
+            <a href="/add" class="buton btn-add"> Yeni Hasta Kaydı</a>
+            <a href="/patients" class="buton btn-list"> Hasta Listesi </a>
+          
+          <a href="/analysis" class="buton btn-analysis" style="grid-column: span 2;"> MapReduce Hastalık Analizi</a>
+          <a href="/mapreduce-demo" class="buton btn-analysis" style="grid-column: span 2;"> MapReduce Demo</a>
+        </div>
+        
+       
+    </div>
+</body>
+</html>

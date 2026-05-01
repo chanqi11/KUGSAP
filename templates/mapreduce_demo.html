@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>MapReduce Demo - KUGSAP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+
+        .badge {
+            background: #3498db;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 15px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .note {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="back-btn">⬅ Ana Sayfaya Dön</a>
+
+    <h1>MapReduce Çalışma Aşamaları</h1>
+    <p class="note">
+        Bu sayfa 50 kayıt üzerinden Map ve Reduce aşamalarının küçük bir örneğini göstermektedir. 
+        Gerçek MapReduce işlemi MongoDB üzerinde çalışmaya devam eder ve sonuçları
+        <strong>mapreduce_results</strong> koleksiyonuna yazılır.
+    </p>
+
+    <div class="section">
+        <h2>1. Map Aşaması</h2>
+        <p class="note">
+            Her hasta kaydı bir anahtar-değer çiftine dönüştürülür:
+            <strong>(hastalık, 1)</strong>
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Anahtar (Key)</th>
+                    <th>Değer (Value)</th>
+                    <th>Oluşturulan Çift</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in map_data %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.key }}</td>
+                    <td>{{ item.value }}</td>
+                    <td><span class="badge">({{ item.key }}, {{ item.value }})</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>2. Shuffle / Gruplama Aşaması</h2>
+        <p class="note">
+            Aynı anahtara sahip kayıtlar bir araya getirilerek gruplanır.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Hastalık</th>
+                    <th>Gruplanmış Değerler</th>
+                    <th>Adet</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, values in shuffle_data.items() %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>
+                        [
+                        {% for v in values[:10] %}
+                            {{ v }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                        {% if values|length > 10 %} ... {% endif %}
+                        ]
+                    </td>
+                    <td>{{ values|length }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>3. Reduce Aşaması</h2>
+        <p class="note">
+            Aynı anahtara ait değerler toplanarak sonuç elde edilir.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Hastalık</th>
+                    <th>Toplam (Örnek Veri)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, value in reduce_data.items() %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
